@@ -1,3 +1,5 @@
+import java.util.stream.Stream;
+
 public class ClimbingStairs {
     public static void main(String[] args) {
         System.out.println(getPossiblitytoClimb(4)); // Output: 5
@@ -5,6 +7,7 @@ public class ClimbingStairs {
         System.out.println(getPossiblitytoClimb(6)); // Output: 13
         System.out.println(getPossiblitytoClimb(7)); // Output: 21
         System.out.println(getPossiblitytoClimb(2)); // Output: 21
+        System.out.println(getPossiblitytoClimbUSingStream(4));
 
     }
 /*  ✨ What is the Fibonacci Sequence?
@@ -29,4 +32,13 @@ public class ClimbingStairs {
 
         return current;
     }
+
+    public static int getPossiblitytoClimbUSingStream(int n) {
+        return Stream.iterate(new int[]{1, 1},
+                        arr -> new int[]{arr[1], arr[0] + arr[1]})
+                .limit(n + 1)   // generate up to step n
+                .reduce((first, second) -> second) // take the last pair
+                .get()[0];      // the number of ways at step n
+    }
+
 }

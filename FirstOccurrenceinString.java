@@ -1,8 +1,11 @@
+import java.util.stream.IntStream;
+
 public class FirstOccurrenceinString {
     public static void main(String[] args) {
         Integer romanToInt =strStr("PRITON","TON");
 //        Integer romanToInt =strStr("mississippi","issip");
         System.out.println(romanToInt);
+        System.out.println(strStrUsingStream("PRITON","TON"));
 
     }
 
@@ -35,6 +38,14 @@ public class FirstOccurrenceinString {
 
         }
         return k;
+    }
+
+    public static int strStrUsingStream(String haystack, String needle) {
+        return IntStream
+                .range(0,haystack.length()-needle.length()+1)
+                .filter(i->haystack.substring(i,i+needle.length()).equals(needle))
+                .findFirst()
+                .orElse(-1);
     }
 
 

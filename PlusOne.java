@@ -1,6 +1,4 @@
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
+
 
 public class PlusOne {
     public static void main(String[] args) {
@@ -9,7 +7,7 @@ public class PlusOne {
     }
     public static int[] plusOne(int[] digits) {
 //        This is nor workout for big array
-     /*   StringBuilder numeric= new StringBuilder();
+     /*StringBuilder numeric= new StringBuilder();
        for (int i :digits){
            numeric.append(i);
        }

@@ -58,6 +58,8 @@ public class MapStreamOperation {
         List<String> scoreDescriptions = scores.entrySet().stream()
                 .flatMap(entry -> Stream.of(entry.getKey() + " scored " + entry.getValue()))
                 .collect(Collectors.toList());
+        scores.values().stream().mapToInt(Integer::intValue).sum();
+        scores.entrySet().stream().sorted(Comparator.comparingInt(Map.Entry::getValue)).toList();
         System.out.println(scoreDescriptions);
 
 
@@ -84,6 +86,13 @@ public class MapStreamOperation {
         employeeMap.put("E2", new Employee("Bob", 25, 50000,"Public"));
         employeeMap.put("E3", new Employee("Charlie", 35, 90000,"Private"));
         employeeMap.put("E4", new Employee("Diana", 28, 60000,"Public"));
+
+
+        LinkedHashMap li = employeeMap.entrySet().stream().filter(i->i.getValue().getAge()>25).collect(
+                LinkedHashMap::new,
+                (e,q)->e.put(q.getValue().getName(),q.getValue()),
+                LinkedHashMap::putAll);
+        System.out.println(li);
 
 
         System.out.println("Employee Name : "+employeeMap.entrySet().stream().map((Map.Entry<String,Employee> e)->e.getValue().getSalary()).toList());

@@ -75,6 +75,7 @@ public class SetStreamProcess {
                 .average()
                 .orElse(0);
 
+
         System.out.println("High Earners: " + highEarners);
         System.out.println("Names: " + names);
         System.out.println("Sorted by Age: " + sortedByAge);

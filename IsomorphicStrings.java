@@ -96,6 +96,7 @@ b → a (but a is already mapped from a) → violates uniqueness rule. ❌ Not i
             if(characterMap.containsKey(s.charAt(i)) && t.charAt(i)!=characterMap.get(s.charAt(i))) {
                 return false;
             }
+
             else{
                 characterMap.put(s.charAt(i),t.charAt(i));
             }

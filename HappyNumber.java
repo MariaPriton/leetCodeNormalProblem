@@ -1,3 +1,5 @@
+import java.util.stream.Stream;
+
 public class HappyNumber {
 
 /*
@@ -29,6 +31,7 @@ public class HappyNumber {
 
     public static void main(String[] args) {
         System.out.println(isHappy(19));
+        System.out.println(isHappyStream(19));
     }
 
     public static boolean isHappy(int n) {
@@ -46,5 +49,22 @@ public class HappyNumber {
             n/=10;
         }
         return isHappy(sum);
+    }
+
+    public static boolean isHappyStream(int n) {
+        if (n == 1) {
+            return true;
+        }
+        if (n <= 5) {
+            return false;
+        }
+
+        // Compute sum of squares of digits using streams
+        int sum = Stream.of(String.valueOf(n).split(""))   // split number into digits
+                .mapToInt(Integer::parseInt)       // convert to int
+                .map(d -> d * d)               // square each digit
+                .reduce(0, Integer::sum);  // sum them up
+
+        return isHappyStream(sum); // recursion
     }
 }

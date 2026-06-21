@@ -1,3 +1,5 @@
+import java.util.Arrays;
+
 public class OddEven {
     public static void main(String[] args) {
 //        List<Integer> input = List.of(1,4,2,5,3,6);

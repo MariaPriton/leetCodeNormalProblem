@@ -15,7 +15,6 @@ public class SearchInsertPosition {
                 index=i;
                 if(target<nums[i]) {
                     return index;
-
                 }
             }
             return index+1;

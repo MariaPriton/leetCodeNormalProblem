@@ -2,6 +2,8 @@ import java.util.Arrays;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 
 public class LongCommonPrefix {
    /* Longest Common Prefix
@@ -15,7 +17,12 @@ public class LongCommonPrefix {
 
     public static void main(String[] args) {
         String[] input = {"flower", "flow", "flight"};
+
+        System.out.println(Arrays.stream(input).sorted(Comparator.comparingInt(String::length)).toList());
         System.out.println(longestCommonPrefix(input));
+        System.out.println(longestCommonPrefixUsingStream1(input));
+        System.out.println(longestCommonPrefixUsingStream2(input));
+
 
     }
 
@@ -38,6 +45,30 @@ public class LongCommonPrefix {
 
         return text.toString();
 
+    }
+
+    public static String longestCommonPrefixUsingStream1(String[] strs) {
+        String shortString = Arrays.stream(strs).min(Comparator.comparingInt(String::length)).orElse("");
+
+        return IntStream
+                .range(0,shortString.length())
+                .takeWhile(i->Arrays
+                        .stream(strs)
+                        .filter(j->j.charAt(i)==shortString.charAt(i))
+                        .toList()
+                        .size()==strs.length)
+                .mapToObj(k->String.valueOf(shortString.charAt(k)))
+                .collect(Collectors.joining());
+    }
+
+    public static String longestCommonPrefixUsingStream2(String[] strs) {
+        String shortString = Arrays.stream(strs).min(Comparator.comparingInt(String::length)).orElse("");
+
+        return IntStream
+                .range(0,shortString.length())
+                .takeWhile(i->Arrays.stream(strs).allMatch(j->j.charAt(i)==shortString.charAt(i)))
+                .mapToObj(k->String.valueOf(shortString.charAt(k)))
+                .collect(Collectors.joining());
     }
 
 
