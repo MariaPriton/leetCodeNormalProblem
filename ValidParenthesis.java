@@ -49,6 +49,10 @@ public class ValidParenthesis {
     public static void main(String[] args) {
         Boolean ststus =isValid("()");
         System.out.println(ststus);
+        System.out.println(isValidUsingStream("[{()}]"));
+
+
+
 
         List<Integer> list = List.of(2,9,4);
         list.stream().sorted();
@@ -90,4 +94,35 @@ public class ValidParenthesis {
         }
 
     }
+
+
+    public static boolean isValidUsingStream(String s) {
+        if (s.length() % 2 == 1) return false;
+
+        Map<Character, Character> charData = Map.of(
+                '(', ')',
+                '[', ']',
+                '{', '}'
+        );
+
+        // Reduce over characters, simulating stack behavior
+        Deque<Character> stack = s.chars()
+                .mapToObj(c -> (char) c)
+                .reduce(new ArrayDeque<>(),
+                        (acc, c) -> {
+                            if (charData.containsKey(c)) {
+                                acc.push(c); // opening bracket
+                            } else {
+                                if (acc.isEmpty() || charData.get(acc.pop()) != c) {
+                                    // mark invalid by pushing a sentinel
+                                    acc.push('#');
+                                }
+                            }
+                            return acc;
+                        },
+                        (left, right) -> { left.addAll(right); return left; });
+
+        return !stack.contains('#') && stack.isEmpty();
+    }
+
 }

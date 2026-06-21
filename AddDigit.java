@@ -1,8 +1,13 @@
+import java.util.Arrays;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.stream.IntStream;
+
 public class AddDigit {
     /*Given an integer num, repeatedly add all its digits until the result has only one digit, and return it.*/
 
     public static void main(String[] args) {
-        System.out.println(addDigits(38));
+//        System.out.println(addDigits(38));
+        System.out.println(addDigitsUsingStream(38));
     }
 
     public static int addDigits(int num) {
@@ -18,4 +23,14 @@ public class AddDigit {
             return addDigits(sum);
         }
     }
+
+    public static int addDigitsUsingStream(int num) {
+        while (num>9){
+            num = Arrays.stream(String.valueOf(num).split("")).mapToInt(i->Integer.valueOf(i)).sum();
+        }
+        return num;
+
+    }
+
+
 }

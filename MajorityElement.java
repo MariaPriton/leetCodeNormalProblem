@@ -1,11 +1,18 @@
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
+import java.util.stream.Collectors;
 
 public class MajorityElement {
 
     public static void main(String[] args) {
         int[] nums = {2,2,1,1,2,2,1};
+
+
+
+        System.out.println(Arrays.stream(nums).boxed()
+                .collect(Collectors.groupingBy(Integer::intValue,Collectors.counting()))
+                .entrySet().stream().max(Map.Entry.comparingByValue()).map(Map.Entry::getKey));
         System.out.println(majorityElement(nums));
+
     }
 
     public static int majorityElement(int[] nums) {
